@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Learning Assistant",
+  "version": "3.0.0",
+  "description": "AI-powered notes, summaries, timestamps and quizzes from any YouTube video.",
+
+  "permissions": ["activeTab", "scripting", "tabs"],
+
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:8000/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css", "*.html", "icons/*"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Learning Assistant",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
